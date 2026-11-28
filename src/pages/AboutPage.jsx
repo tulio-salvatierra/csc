@@ -6,32 +6,13 @@ import Header from "../components/Header";
 import { PAGE_SEO } from "../data/seoMeta";
 import SEO from "../components/SEO/SEO";
 import { BreadcrumbSchema, PersonSchema, FAQSchema } from "../components/SEO/StructuredData";
-
-// FAQ data for the about page
-const aboutFaqs = [
-  {
-    question: "What skincare treatments are best for anti aging?",
-    answer: "I offer specialized anti aging facials, such as HydraFacial, Nano-Needling and customized facials, designed to target fine lines, wrinkles, and loss of elasticity. These treatments promote collagen production and leave your skin rejuvenated and glowing.",
-  },
-  {
-    question: "How often should I get a deep cleansing facial?",
-    answer: "For optimal results, I recommend a facial every 4 to 6 weeks. This helps maintain clear and healthy skin by removing impurities and preventing clogged pores.",
-  },
-  {
-    question: "Is there any downtime after a HydraFacial?",
-    answer: "No. HydraFacial is designed for immediate results with no downtime. You can return to normal activities and wear makeup right after.",
-  },
-  {
-    question: "Does Nano-Needling hurt?",
-    answer: "Most clients feel only a light prickling or pressure. It is significantly gentler than traditional microneedling and requires no numbing for most clients.",
-  },
-];
+import { generalFaqs } from "../data/faqs";
 
 // Carolina's profile data for PersonSchema
 const carolinaProfile = {
   name: "Carolina Alcalá",
   jobTitle: "Licensed Esthetician & Owner",
-  description: "Carolina Alcalá is an experienced aesthetician with over 18 years in professional skincare. She combines European and naturopathic techniques with advanced medispa procedures to deliver personalized treatments that enhance and maintain skin health.",
+  description: "Carolina Alcalá is a licensed esthetician with over 18 years in professional skincare. She combines European and naturopathic techniques with advanced medispa procedures to deliver personalized treatments that enhance and maintain skin health.",
   expertise: [
     "European Skincare Techniques",
     "Naturopathic Skincare",
@@ -59,14 +40,14 @@ export default function About() {
         ]}
       />
       <PersonSchema person={carolinaProfile} />
-      <FAQSchema faqs={aboutFaqs} />
+      <FAQSchema faqs={generalFaqs} />
       <main className="parent-page">
         <div className="header">
           <Header />
         </div>
         <div className="content">
           <AboutPage />
-          <FaqSectionFaq1 />
+          <FaqSectionFaq1 faqs={generalFaqs} />
         </div>
         <div className="footer">
           <Footer />

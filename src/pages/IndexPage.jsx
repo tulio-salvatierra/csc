@@ -14,30 +14,9 @@ import HL from "../components/Highlights";
 import { Banner } from "../components/Banner/Banner";
 import SEO from "../components/SEO/SEO";
 import { LocalBusinessSchema, WebSiteSchema, FAQSchema } from "../components/SEO/StructuredData";
+import FaqSectionFaq1 from "../components/faq/FaqSectionFaq1";
+import { generalFaqs } from "../data/faqs";
 
-// FAQ data for structured data
-const homeFaqs = [
-  {
-    question: "What skincare treatments are best for anti aging?",
-    answer: "I offer specialized anti aging facials, such as HydraFacial, Nano-Needling and customized facials, designed to target fine lines, wrinkles, and loss of elasticity. These treatments promote collagen production and leave your skin rejuvenated and glowing.",
-  },
-  {
-    question: "How often should I get a deep cleansing facial?",
-    answer: "For optimal results, I recommend a facial every 4 to 6 weeks. This helps maintain clear and healthy skin by removing impurities and preventing clogged pores.",
-  },
-  {
-    question: "Is there any downtime after a HydraFacial?",
-    answer: "No. HydraFacial is designed for immediate results with no downtime. You can return to normal activities and wear makeup right after.",
-  },
-  {
-    question: "Where is Carolina Skin Centre located?",
-    answer: "Carolina Skin Centre is located at 705 W Wadley Ave Suite 23, Midland, TX 79705. I serve clients from Midland, Odessa, Andrews, Big Spring, and throughout the Permian Basin region of West Texas.",
-  },
-  {
-    question: "How do I book an appointment?",
-    answer: "You can book an appointment by calling me at 432 638 0046 or using my online booking system. I recommend scheduling in advance to ensure availability for your preferred time.",
-  },
-];
 
 export default function IndexPage() {
   return (
@@ -49,7 +28,7 @@ export default function IndexPage() {
       />
       <LocalBusinessSchema />
       <WebSiteSchema />
-      <FAQSchema faqs={homeFaqs} />
+      <FAQSchema faqs={generalFaqs} />
       <main className="overflow-visible min-h-screen">
         <div className="header sticky top-0 z-50">
           <Header showBookButton={false} />
@@ -84,6 +63,9 @@ export default function IndexPage() {
           </div>
           <div className="col-span-1">
             <BrandsSection />
+          </div>
+          <div className="col-span-1">
+            <FaqSectionFaq1 faqs={generalFaqs} />
           </div>
           <div className="col-span-1">
             <ContactSection />
