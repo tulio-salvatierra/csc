@@ -1,5 +1,5 @@
 import DP from "./../../assets/images/ServicesPageCard/dp.jpg";
-import HF from "./../../assets/images/servicesComponent/hf.jpeg";
+import HF from "./../../assets/images/ServicesPageCard/hydrafacial.webp";
 import CF from "./../../assets/images/ServicesPageCard/customized-facial.webp";
 import NN from "./../../assets/images/ServicesPageCard/nano.jpg";
 // TODO: replace with a lash tinting photo once Carolina provides one (open handoff item).
@@ -20,6 +20,9 @@ const servicesCardInfo = [
     description:
       "A HydraFacial is a non invasive multi step facial treatment that deeply cleanses, exfoliates, extracts impurities, and hydrates the skin using a specialized device. It combines gentle suction with nourishing serums for personalized cleansing and hydration.",
     icon: HF,
+    // Vertical photo: favor the lower half so the vials and Hydrafacial box label stay in frame.
+    iconPosition: "50% 82%",
+    iconAlt: "Hydrafacial GlySal Peel 7.5% vials used in HydraFacial treatments at Carolina Skin Centre in Midland, TX",
     category: "HydraFacial",
   },
   {
