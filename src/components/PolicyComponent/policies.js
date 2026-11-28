@@ -42,8 +42,8 @@ export const policies = [
     image: Children,
     imageAlt: "Olive branch in soft natural light",
     paragraphs: [
-      "To maintain a relaxing, professional environment and allow full attention to each treatment, please do not bring children under 12 to accompany you to your appointment. Children under 12 may attend only if they have their own scheduled treatment.",
-      "Clients ages 10–17 who are receiving a treatment must be accompanied by a parent or legal guardian.",
+      "To maintain a peaceful and relaxing environment and ensure our full attention during treatments, children accompanying clients must be 12 years of age or older. Additional guests are not permitted.",
+      "Clients ages 12-17 may receive age-appropriate services with parental or legal guardian consent.",
     ],
   },
   {
