@@ -117,6 +117,19 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Experience & credentials: facts only (see docs/clients/carolina-skin-centre/ai-visibility.md for what still needs Carolina's confirmation) */}
+      <section ref={addToRefs} className="mb-20 mx-6" aria-labelledby="credentials-heading">
+        <h2 id="credentials-heading" style={{ fontFamily: "Grapevine", textTransform: "uppercase" }} className="mb-6 text-4xl font-bold text-center">Experience &amp; credentials</h2>
+        <dl className="mx-auto w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {credentials.map((item) => (
+            <div key={item.label} className="bg-white rounded-lg shadow-md p-6">
+              <dt className="font-semibold mb-2">{item.label}</dt>
+              <dd className="text-gray-500 m-0">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* My Mission Section */}
       <section ref={addToRefs} className="mb-20 mt-10 mx-6 content-center">
         <h2 style={{ fontFamily: "Grapevine", textTransform: "uppercase" }} className="text-4xl font-bold mb-3 text-center">My Mission</h2>
@@ -140,4 +153,15 @@ const teamMembers = [
     role: "CEO & Founder",
     image: Caro,
   },
+];
+
+// Only facts already published on the site. Add license details, training
+// and certifications here once Carolina confirms them.
+const credentials = [
+  { label: "Role", value: "Licensed esthetician, founder and owner of Carolina Skin Centre in Midland, Texas" },
+  { label: "Experience", value: "More than 18 years in professional skincare and facials" },
+  { label: "Approach", value: "European and naturopathic skincare techniques combined with advanced medispa procedures" },
+  { label: "Treatments", value: "HydraFacial, customized facials, Nano-Needling, dermaplaning and lash tinting" },
+  { label: "Professional brands", value: "HydraFacial and GLO Skin Beauty" },
+  { label: "Studio", value: "705 W Wadley Ave Suite 23, Midland, TX 79705, serving Midland, Odessa and the Permian Basin" },
 ];
