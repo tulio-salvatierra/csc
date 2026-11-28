@@ -7,6 +7,7 @@ import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import PolicyPage from "./pages/PolicyPage";
 import About from "./pages/AboutPage";
+import ArticlePage from "./pages/ArticlePage";
 import NotFound from "./pages/notFound";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import { pushPageView } from "./utils/gtm";
@@ -53,6 +54,7 @@ function App() {
         <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} errorElement={NotFound}/>
         <Route path="/policies" element={<PolicyPage />} errorElement={NotFound}/>
         <Route path="/about" element={<About />} errorElement={NotFound}/>
+        <Route path="/blog/:articleSlug" element={<ArticlePage />} errorElement={NotFound}/>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

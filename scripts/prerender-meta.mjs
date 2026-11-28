@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_URL, SERVICE_SEO, PAGE_SEO } from "../src/data/seoMeta.js";
+import { ARTICLES } from "../src/data/articles.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
@@ -75,6 +76,9 @@ const routes = {
   ...PAGE_SEO,
   ...Object.fromEntries(
     Object.entries(SERVICE_SEO).map(([slug, meta]) => [`/services/${slug}`, meta])
+  ),
+  ...Object.fromEntries(
+    ARTICLES.map((a) => [`/blog/${a.slug}`, { title: a.seoTitle, description: a.description }])
   ),
 };
 

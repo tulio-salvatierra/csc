@@ -304,3 +304,37 @@ export function BreadcrumbSchema({ items = [] }) {
 
   return <JsonLd id={"breadcrumb"} data={schema} />;
 }
+
+export function ArticleSchema({ article }) {
+  if (!article) return null;
+  const url = `${SITE_URL}/blog/${article.slug}`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    url,
+    mainEntityOfPage: url,
+    image: `${SITE_URL}/og-image.jpg`,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    inLanguage: "en-US",
+    author: {
+      "@type": "Person",
+      name: article.author,
+      jobTitle: "Licensed Esthetician",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@type": "BeautySalon",
+      "@id": `${SITE_URL}#organization`,
+      name: "Carolina Skin Centre",
+    },
+    about: article.relatedServices.map((slug) => ({
+      "@type": "Service",
+      url: `${SITE_URL}/services/${slug}`,
+    })),
+  };
+  return <JsonLd id={"article"} data={schema} />;
+}
