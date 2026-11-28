@@ -17,7 +17,7 @@ export default function ServicesComponent() {
           {SERVICES.map((service) => (
             <Link key={service.slug} to={`/services/${service.slug}`} className="home-service-card">
               <div className="home-service-image">
-                <img src={service.icon} alt="" loading="lazy" decoding="async" />
+                <img src={service.icon} style={service.iconPosition ? { objectPosition: service.iconPosition } : undefined} alt="" loading="lazy" decoding="async" />
               </div>
               <div className="home-service-content">
                 <h3>{service.name}</h3>

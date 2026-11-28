@@ -104,7 +104,7 @@ export default function Header({ showBookButton = true }) {
         <div className="cm-preview" aria-hidden>
           {SERVICES.map((s) => (
             <figure key={s.slug} className="cm-preview__item" data-active={preview === s.slug}>
-              <img src={s.icon} alt="" loading="lazy" />
+              <img src={s.icon} style={s.iconPosition ? { objectPosition: s.iconPosition } : undefined} alt="" loading="lazy" />
               <figcaption>{s.tagline}</figcaption>
             </figure>
           ))}

@@ -114,7 +114,8 @@ export default function ServiceDetailPage() {
               <div className="mb-10 overflow-hidden rounded-sm">
                 <img
                   src={service.icon}
-                  alt={`${service.name} skin care facial treatment at Carolina Skin Centre`}
+                  style={service.iconPosition ? { objectPosition: service.iconPosition } : undefined}
+                  alt={service.iconAlt || `${service.name} skin care facial treatment at Carolina Skin Centre`}
                   className="w-full h-auto object-cover max-h-[420px]"
                 />
               </div>
