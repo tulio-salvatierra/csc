@@ -77,6 +77,7 @@ export default function Hero() {
       />
       <div className="home-hero__content">
         <div ref={titleRef}>
+          <p className="home-hero__eyebrow">Elevated skin care, personalized for you</p>
           <MaskedWords
             scrollStart={false}
             as="h1"
@@ -84,7 +85,7 @@ export default function Hero() {
             once={true}
             className="font-extrabold h-auto overflow-visible text-white tracking-tighter"
           >
-            Elevated skin care, personalized for you
+            Facials &amp; skin care in Midland, TX
           </MaskedWords>
         </div>
 

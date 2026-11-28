@@ -31,6 +31,18 @@ At Carolina Skin Centre, dermaplaning is performed with care and precision. Each
             "text": "HydraFacial combines device-based cleansing and hydration. A customized facial allows me to select a combination of cleansing, exfoliation, massage, masks and serums. If you are unsure which to book, call me before choosing your appointment."
         },
         {
+            "heading": "After your HydraFacial",
+            "text": "HydraFacial is designed for no downtime. You can return to your normal activities and wear makeup right after your treatment, and I will share simple aftercare so you can keep caring for your skin at home."
+        },
+        {
+            "heading": "How often to book",
+            "text": "Many clients come back every four to six weeks to keep skin clean and hydrated. We will set a schedule that fits your skin and goals during your visit."
+        },
+        {
+            "heading": "HydraFacial for Midland, Odessa and the Permian Basin",
+            "text": "Clients visit my Midland studio from Odessa, Andrews, Big Spring and across the Permian Basin. If you are traveling in, call ahead and I will help you choose the right treatment before you book."
+        },
+        {
             "heading": "Your visit in Midland",
             "text": "Visit Carolina Skin Centre at 705 W Wadley Ave Suite 23, Midland, TX 79705. Before your appointment, let me know about your skin concerns and current routine so we can discuss suitable care and aftercare."
         }
@@ -49,6 +61,14 @@ At Carolina Skin Centre, dermaplaning is performed with care and precision. Each
         {
             "question": "How long should I allow for my appointment?",
             "answer": "Please confirm the appointment length and current price in SalonBiz or contact me before booking."
+        },
+        {
+            "question": "Is there downtime after a HydraFacial?",
+            "answer": "No. HydraFacial is designed for no downtime, so you can return to normal activities and wear makeup right after."
+        },
+        {
+            "question": "How often should I get a HydraFacial?",
+            "answer": "Many clients book every four to six weeks. I tailor the schedule to your skin and goals during your visit."
         },
         {
             "question": "Where can I book a HydraFacial in Midland?",

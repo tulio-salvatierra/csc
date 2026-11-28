@@ -5,6 +5,7 @@ import BrandsSection from "../components/BrandSection/BrandsSectionLogoClouds1";
 import Footer from "../components/Footer";
 import "../App.css";
 import Services from "../components/Services";
+import FacialsIntro from "../components/FacialsIntro/FacialsIntro";
 import BeforeAfter from "../components/BeforeAfter/BeforeAfter";
 import VideoBooking from "../components/VideoBooking/VideoBooking";
 import SingleReviewCarousel from "../components/Review/Review";
@@ -62,6 +63,9 @@ export default function IndexPage() {
           </div>
           <div className="col-span-1">
             <Services />
+          </div>
+          <div className="col-span-1">
+            <FacialsIntro />
           </div>
           <div className="col-span-1">
             <BeforeAfter />
