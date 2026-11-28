@@ -10,6 +10,7 @@ import About from "./pages/AboutPage";
 import NotFound from "./pages/notFound";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import { pushPageView } from "./utils/gtm";
+import { captureAttribution } from "./utils/attribution";
 
 function App() {
   const location = useLocation();
@@ -18,6 +19,11 @@ function App() {
   useEffect(() => {
     pushPageView(location.pathname, document.title);
   }, [location.pathname]);
+
+  // Remember where the visitor came from (UTM / referrer) for the lead form
+  useEffect(() => {
+    captureAttribution();
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis();

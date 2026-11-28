@@ -32,3 +32,19 @@ export function pushBookingClick(source, method = "online") {
     page_path: window.location.pathname,
   });
 }
+
+/**
+ * Push a lead_submit event when the contact form is sent. In GTM, trigger on
+ * event "lead_submit" and read lead_source (what the visitor picked in
+ * "How did you find us?") plus the UTM fields to see which channel converts.
+ *
+ * @param {object} data - lead_source, utm_source, utm_medium, utm_campaign, referrer
+ */
+export function pushLeadSubmit(data) {
+  if (typeof window === "undefined" || !window.dataLayer) return;
+  window.dataLayer.push({
+    event: "lead_submit",
+    ...data,
+    page_path: window.location.pathname,
+  });
+}
