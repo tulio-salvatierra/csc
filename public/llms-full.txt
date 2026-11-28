@@ -171,7 +171,7 @@ Book online through SalonBiz from the website, or call Carolina at (432) 638-004
 
 **Phone Booking:** 432 638 0046
 
-**Online Booking:** https://book.salonbiz.com/widget/#/welcome?comToken=c1185t201404101626pu568R8C68u8RJ4Pz98Mr
+**Online Booking:** SalonBiz, linked from the "Book Your Experience" buttons on https://www.carolinaskincentre.com (direct link in https://www.carolinaskincentre.com/llms.txt)
 
 **Walk ins:** Subject to availability, appointments recommended
 
