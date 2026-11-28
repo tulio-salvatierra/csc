@@ -1,7 +1,20 @@
-import { TELEPHONE, EMAIL, BOOKING_URL_2 } from "../../constants";
+import { TELEPHONE, EMAIL, BOOKING_URL_2, INSTAGRAM, WHATSAPP, ADDRESS_URL } from "../../constants";
 import SERVICES from "../blog/servicesPageCard";
+import { getServiceDetailContent } from "../../data/serviceDetailContent";
 
 const SITE_URL = "https://www.carolinaskincentre.com";
+
+/** Stable ids so every page's JSON-LD points at the same business and person. */
+const ORG_ID = `${SITE_URL}#organization`;
+const CAROLINA_ID = `${SITE_URL}/about#carolina-alcala`;
+
+/**
+ * Profiles that identify this business elsewhere on the web (entity linking
+ * for Google and AI assistants). Add the Google Business Profile, Yelp,
+ * Facebook, Apple Maps and Bing Places URLs here once those listings are
+ * confirmed (docs/clients/carolina-skin-centre/offsite-mentions.md).
+ */
+const SAME_AS = [...INSTAGRAM.map((link) => link.url), ADDRESS_URL];
 
 /**
  * JSON-LD rendered inline with the page, so it is in the prerendered HTML
@@ -22,13 +35,25 @@ export function LocalBusinessSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
-    "@id": `${SITE_URL}#organization`,
+    "@id": ORG_ID,
     name: "Carolina Skin Centre",
+    logo: `${SITE_URL}/icon-512.png`,
     image: `${SITE_URL}/og-image.jpg`,
     url: SITE_URL,
     telephone: TELEPHONE.replace("tel:", ""),
     email: EMAIL,
-    description: "I provide professional skincare services in Midland, Texas: HydraFacials, customized facials, Nano-Needling, dermaplaning and lash tinting with over 18 years of experience.",
+    description: "Carolina Skin Centre is a skincare studio in Midland, Texas, run by licensed esthetician Carolina Alcalá, with more than 18 years of experience. Services: HydraFacial, customized facials, Nano-Needling, dermaplaning and lash tinting.",
+    hasMap: ADDRESS_URL,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "reservations",
+        telephone: TELEPHONE.replace("tel:", ""),
+        email: EMAIL,
+        url: WHATSAPP[0].url,
+        areaServed: "US",
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "705 W Wadley Ave Suite 23",
@@ -80,37 +105,33 @@ export function LocalBusinessSchema() {
     ],
     knowsAbout: [
       "Skincare",
-      "skincare",
-      "Facial Treatments",
-      "facials",
-      "skin care facials",
-      "spa and facial",
-      "face and spa",
-      "skin care treatments",
-      "skin care treatment near me",
-      "skin esthetician",
-      "skin near me",
+      "Facials",
       "HydraFacial",
-      "Customized Facials",
+      "Customized facials",
       "Nano-Needling",
       "Dermaplaning",
-      "Lash Tinting",
-      "Anti aging Treatments",
-      "European Skincare Techniques",
-      "Naturopathic Skincare",
+      "Lash tinting",
+      "Anti-aging skincare",
+      "European skincare techniques",
+      "Naturopathic skincare",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Skincare Services",
-      itemListElement: SERVICES.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.name,
-          description: service.description,
-          url: `${SITE_URL}/services/${service.slug}`,
-        },
-      })),
+      itemListElement: SERVICES.map((service) => {
+        const { price } = getServiceDetailContent(service.slug) ?? {};
+        return {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.name,
+            description: service.description,
+            url: `${SITE_URL}/services/${service.slug}`,
+          },
+          // Only services with a price published on the site.
+          ...(price && { price, priceCurrency: "USD" }),
+        };
+      }),
     },
     potentialAction: {
       "@type": "ReserveAction",
@@ -129,8 +150,10 @@ export function LocalBusinessSchema() {
     },
     founder: {
       "@type": "Person",
+      "@id": CAROLINA_ID,
       name: "Carolina Alcalá",
       jobTitle: "Licensed Esthetician",
+      url: `${SITE_URL}/about`,
     },
     foundingDate: "2006",
     aggregateRating: {
@@ -140,9 +163,7 @@ export function LocalBusinessSchema() {
       worstRating: "1",
       ratingCount: "30",
     },
-    sameAs: [
-      "https://www.instagram.com/carolinaskin",
-    ],
+    sameAs: SAME_AS,
   };
 
   return <JsonLd id={"local-business"} data={schema} />;
@@ -158,7 +179,7 @@ export function WebSiteSchema() {
     description: "Professional skincare services in Midland, Texas. Expert facial treatments with over 18 years of experience.",
     publisher: {
       "@type": "BeautySalon",
-      "@id": `${SITE_URL}#organization`,
+      "@id": ORG_ID,
     },
     potentialAction: {
       "@type": "SearchAction",
@@ -199,14 +220,15 @@ export function PersonSchema({ person = {} }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${SITE_URL}#person${person.name.toLowerCase().replace(/\s+/g, "")}`,
+    "@id": person.id || CAROLINA_ID,
     name: person.name,
+    url: person.url || `${SITE_URL}/about`,
     jobTitle: person.jobTitle || "Licensed Esthetician",
     description: person.description,
     image: person.image,
     worksFor: {
       "@type": "BeautySalon",
-      "@id": `${SITE_URL}#organization`,
+      "@id": ORG_ID,
       name: "Carolina Skin Centre",
     },
     knowsAbout: person.expertise || [
@@ -216,8 +238,9 @@ export function PersonSchema({ person = {} }) {
       "Naturopathic Skincare",
       "Anti aging Treatments",
     ],
-    alumniOf: person.alumniOf,
-    award: person.awards,
+    ...(person.alumniOf && { alumniOf: person.alumniOf }),
+    ...(person.awards && { award: person.awards }),
+    ...(person.credentials && { hasCredential: person.credentials }),
   };
 
   const personId = `person${person.name.toLowerCase().replace(/\s+/g, "")}`;
@@ -236,7 +259,7 @@ export function ServiceSchema({ services = [] }) {
     description: service.description,
     provider: {
       "@type": "BeautySalon",
-      "@id": `${SITE_URL}#organization`,
+      "@id": ORG_ID,
       name: "Carolina Skin Centre",
       address: {
         "@type": "PostalAddress",
