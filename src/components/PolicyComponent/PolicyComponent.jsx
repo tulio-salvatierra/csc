@@ -74,7 +74,7 @@ export default function PolicyComponent() {
           style={{ backgroundImage: `url(${StudioRoom})` }}
         >
           <div className="flex flex-col items-center justify-center px-4 pt-28 pb-16">
-            <h1 style={{ fontFamily: "Grapevine", textTransform: "uppercase" }}
+            <h1 style={{ textTransform: "uppercase" }}
               ref={(el) => (animated.current[0] = el)}
               className="m-3 text-center text-white text-5xl md:text-7xl font-bold drop-shadow-lg"
             >
@@ -104,6 +104,8 @@ export default function PolicyComponent() {
                     if (el) policyImageRefs.current[index] = el;
                   }}
                   className="absolute inset-0 w-full h-full object-cover will-change-transform"
+                  loading="lazy"
+                  decoding="async"
                   src={policy.image}
                   alt={policy.imageAlt}
                   loading="lazy"
@@ -138,7 +140,7 @@ export default function PolicyComponent() {
           ))}
 
           <div className="text-center pt-6">
-            <BookingButton label={"Book now"} href={BOOKING_URL_2} />
+            <BookingButton href={BOOKING_URL_2} label={"Book Your Experience"} variant="light" />
           </div>
         </div>
       </section>

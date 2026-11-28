@@ -97,8 +97,11 @@ export default function Services() {
                       if (el) imageRefs.current[index] = el;
                     }}
                     className="mx-auto mb-1 w-100 h-100 object-cover will-change-transform"
+                    loading="lazy"
+                    decoding="async"
                     src={service.icon}
-                    alt={`${service.name} skincare facial treatment at Carolina Skin Centre`}
+                    style={service.iconPosition ? { objectPosition: service.iconPosition } : undefined}
+                    alt={service.iconAlt || `${service.name} skincare facial treatment at Carolina Skin Centre`}
                   />
                 </div>
               </Link>
@@ -118,7 +121,8 @@ export default function Services() {
               <div className="text-center">
                 <BookingButton
                   href={BOOKING_URL_2}
-                  label={"Book my appointment now!"}
+                  label={"Book Your Experience"}
+                  variant="light"
                 />
               </div>
             </div>

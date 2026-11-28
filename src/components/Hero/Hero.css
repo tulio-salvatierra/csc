@@ -22,5 +22,104 @@ p {
     font-weight: 100;
 }
 
+/* Homepage hero: one full-bleed photo section on every screen size.
+   The photo fills at least one viewport height, keeps its aspect ratio
+   (object-fit: cover) and crops any extra width evenly on both sides.
+   Copy and CTA sit centered over a subtle gradient for legibility. */
+.home-hero {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #2a1f18; /* only visible while the photo loads */
+}
 
+.home-hero__media,
+.home-hero__tint,
+.home-hero__content {
+    grid-area: 1 / 1;
+}
 
+.home-hero__media {
+    position: relative;
+    min-width: 0;
+}
+
+.home-hero__media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+.home-hero__tint {
+    position: relative;
+    background: linear-gradient(
+        180deg,
+        rgba(40, 28, 20, 0.30) 0%,
+        rgba(40, 28, 20, 0.45) 50%,
+        rgba(40, 28, 20, 0.55) 100%
+    );
+    pointer-events: none;
+}
+
+.home-hero__content {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    justify-self: center;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 72rem;
+    /* top padding clears the fixed header on short screens */
+    padding: 6.5rem 1.5rem 3rem;
+    text-align: center;
+}
+
+.home-hero__content h1 {
+    max-width: 23ch;
+    margin: 0 auto;
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    line-height: 1.08;
+}
+
+.home-hero__content p {
+    max-width: 58rem;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    .home-hero__content {
+        gap: 1rem;
+        padding: 7rem clamp(2rem, 5vw, 6rem) 4rem;
+    }
+
+    .home-hero__content h1 {
+        font-size: clamp(2.5rem, 4vw, 6rem);
+        line-height: 1.05;
+    }
+
+    .home-hero__content p {
+        font-size: clamp(0.875rem, 1.2vw, 1.125rem);
+    }
+}
+
+/* Short brand line above the homepage H1 */
+.home-hero__eyebrow {
+    margin-bottom: 0.75rem;
+    color: #fff;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+}

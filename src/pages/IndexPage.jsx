@@ -1,4 +1,3 @@
-import FloatingCallbutton from "../components/floatingCallButton";
 import Header from "../components/Header/Header";
 import Hero from "../components/Hero";
 import ContactSection from "../components/contacts/ContactSectionContacts1";
@@ -6,10 +5,12 @@ import BrandsSection from "../components/BrandSection/BrandsSectionLogoClouds1";
 import Footer from "../components/Footer";
 import "../App.css";
 import Services from "../components/Services";
+import FacialsIntro from "../components/FacialsIntro/FacialsIntro";
+import BeforeAfter from "../components/BeforeAfter/BeforeAfter";
+import VideoBooking from "../components/VideoBooking/VideoBooking";
 import SingleReviewCarousel from "../components/Review/Review";
 import Solutions from "../components/Solution/Solution";
 import HL from "../components/Highlights";
-import CancellationPolicy from "../components/CancelationPolicy";
 import { Banner } from "../components/Banner/Banner";
 import SEO from "../components/SEO/SEO";
 import { LocalBusinessSchema, WebSiteSchema, FAQSchema } from "../components/SEO/StructuredData";
@@ -42,17 +43,16 @@ export default function IndexPage() {
   return (
     <>
       <SEO
-        title="Carolina Skin Centre | Skincare & Facials in Midland TX | Esthetician Near Me"
+        title="Facials & Skin Care in Midland, TX | Carolina Skin Centre"
         description="Professional skincare & facial treatments in Midland, TX. Esthetician near me for facials, skin care facials, and spa and facial services including HydraFacials, Nano-Needling, dermaplaning & more. Serving Midland, Odessa & West Texas. 18+ years experience."
-        keywords="esthetician near me, face and spa, facials, skin care facials, skin care treatment near me, skin care treatments, skin esthetician, skin near me, skincare, spa and facial, skincare Midland TX, facial treatments near me, esthetician Midland Texas, HydraFacial Midland, Nano-Needling Midland TX, dermaplaning near me, skincare Odessa TX, best facials Midland, anti aging treatments West Texas"
         url="/"
       />
       <LocalBusinessSchema />
       <WebSiteSchema />
       <FAQSchema faqs={homeFaqs} />
       <main className="overflow-visible min-h-screen">
-        <div className="header sticky top-0 z-50 bg-white shadow-lg">
-          <Header />
+        <div className="header sticky top-0 z-50">
+          <Header showBookButton={false} />
         </div>
         <div className="parent-page min-h-screen overflow-visible grid grid-cols-1">
           <div className="col-span-1">
@@ -62,10 +62,16 @@ export default function IndexPage() {
             <Solutions />
           </div>
           <div className="col-span-1">
-            <CancellationPolicy />
+            <Services />
           </div>
           <div className="col-span-1">
-            <Services />
+            <FacialsIntro />
+          </div>
+          <div className="col-span-1">
+            <BeforeAfter />
+          </div>
+          <div className="col-span-1">
+            <SingleReviewCarousel />
           </div>
           <div className="col-span-1">
             <HL />
@@ -74,7 +80,7 @@ export default function IndexPage() {
             <Banner />
           </div>
           <div className="col-span-1">
-            <SingleReviewCarousel />
+            <VideoBooking />
           </div>
           <div className="col-span-1">
             <BrandsSection />
@@ -87,7 +93,6 @@ export default function IndexPage() {
           <Footer />
         </div>
       </main>
-      <FloatingCallbutton />
     </>
   );
 }

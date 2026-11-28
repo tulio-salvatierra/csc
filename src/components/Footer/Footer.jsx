@@ -1,7 +1,7 @@
 import { MENU_ITEMS, WHATSAPP, INSTAGRAM, ADDRESS_URL, ADDRESS, TELEPHONE, PHONE_DISPLAY } from "../../constants";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa6";
 import { LuMapPin } from "react-icons/lu";
-import Logo from "../../assets/images/CSC.png";
+const Logo = "/images/csc-logo.webp";
 import { Link } from "react-router-dom";
 import { useUnderlineAnimation } from "../../hooks/useUnderlineAnimation";
 
@@ -11,13 +11,13 @@ export default function Footer() {
   const { containerRef: footerLinksRef } = useUnderlineAnimation({ duration: 0.35 });
 
   return (
-    <footer className="bg-[#faf7f2] px-4 border-t border-black/10">
+    <footer className="w-full bg-[#faf7f2] px-4 border-t border-black/10">
       <div ref={footerLinksRef} className="w-full max-w-7xl mx-auto pt-20 pb-10 lg:pt-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Logo + tagline */}
           <div className="lg:col-span-7 flex flex-col items-center text-center">
             <Link to="/" aria-label="Carolina Skin Centre Home">
-              <img className="w-[200px] sm:w-[300px] h-auto mx-auto" src={Logo} alt="Carolina Skin Centre Logo" />
+              <img className="w-[200px] sm:w-[300px] h-auto mx-auto" src={Logo} alt="Carolina Skin Centre Logo" width="300" height="300" loading="lazy" decoding="async" />
             </Link>
             <span className="block w-16 h-px bg-[#c9b8a6] my-6" aria-hidden />
             <p className="footer-tagline text-gray-700 text-xl leading-relaxed max-w-sm font-light">
@@ -97,18 +97,20 @@ export default function Footer() {
                 Cancellation Policy
                 <span className="underline" aria-hidden />
               </Link>
-              <a
-                href={CICERO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-link text-sm text-gray-500 hover:text-gray-900 transition-colors duration-200 cursor-pointer"
-                style={{ cursor: "pointer" }}
-              >
-                Made by Cicero Web Studio
-                <span className="underline" aria-hidden />
-              </a>
+
             </div>
           </div>
+        </div>
+        <div className="mt-8 pt-6 pb-4 text-center border-t border-black/10">
+          <a
+            href={CICERO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-link inline-block text-sm text-gray-500 hover:text-gray-900 transition-colors duration-200"
+          >
+            Made by Cicero Web Studio
+            <span className="underline" aria-hidden />
+          </a>
         </div>
       </div>
     </footer>

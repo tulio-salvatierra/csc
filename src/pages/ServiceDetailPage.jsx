@@ -1,4 +1,5 @@
-import { useParams, Navigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import NotFound from "./notFound";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ContactSection from "../components/contacts/ContactSectionContacts1";
@@ -14,6 +15,14 @@ import { BOOKING_URL_2, TELEPHONE, PHONE_DISPLAY, ADDRESS, ADDRESS_URL } from ".
 import { useRef } from "react";
 import { useFadeInAnimation } from "../hooks/useFadeInAnimation";
 import "../App.css";
+import VideoBackdrop from "../components/VideoBackdrop/VideoBackdrop";
+import devicePoster from "../assets/images/video-posters/device-facial.webp";
+import facialPoster from "../assets/images/video-posters/customized-facial.webp";
+
+const serviceVideos = {
+  "hydrafacial-midland-tx": { src: "/videos/device-facial.mp4", poster: devicePoster },
+  "facials-midland-tx": { src: "/videos/customized-facial.mp4", poster: facialPoster },
+};
 
 export default function ServiceDetailPage() {
   const { serviceSlug } = useParams();
@@ -28,16 +37,19 @@ export default function ServiceDetailPage() {
   useFadeInAnimation(fadeRefs);
 
   if (!service || !content) {
-    return <Navigate to="/services" replace />;
+    // Unknown slug: show the 404 page. The server already answers 404 for
+    // these URLs (no prerendered file), so Google drops them cleanly.
+    return <NotFound />;
   }
 
-  const { article, faqs, intro, sections, relatedSlug, relatedLabel } = content;
+  const { article, faqs, intro, sections, relatedSlug, relatedLabel, price, duration } = content;
   const seoName = service.seoName || service.name;
   const seoMeta = SERVICE_SEO[service.slug] || {
     title: `${seoName} in Midland, TX | Carolina Skin Centre`,
     description: `${seoName} in Midland, TX at Carolina Skin Centre. ${service.description}`,
   };
   const trackCall = (where) => () => pushBookingClick(`service:${service.slug}:${where}`, "phone");
+  const coverVideo = serviceVideos[serviceSlug];
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Services", url: "/services" },
@@ -49,18 +61,23 @@ export default function ServiceDetailPage() {
       <SEO
         title={seoMeta.title}
         description={seoMeta.description}
-        keywords={`${seoName} Midland TX, ${seoName} near me, ${service.category}, Carolina Skin Centre, skincare ${service.name.toLowerCase()}, esthetician near me, skin care facials, skin care treatments, skincare, spa and facial, skin esthetician`}
         url={`/services/${service.slug}`}
       />
       <BreadcrumbSchema items={breadcrumbs} />
       <FAQSchema faqs={faqs} />
-      <ServiceSchema services={[{ title: seoName, description: service.description, url: `/services/${service.slug}` }]} />
+      <ServiceSchema services={[{ title: seoName, description: service.description, url: `/services/${service.slug}`, price, duration }]} />
       <main className="parent-page">
         <div className="header">
           <Header />
         </div>
         <div className="content">
           {/* Hero: service name + image */}
+          {coverVideo ? (
+            <VideoBackdrop key={serviceSlug} src={coverVideo.src} poster={coverVideo.poster} className="service-video-cover" label={`${seoName} background video`}>
+              <h1>{seoName}<span>in Midland, TX</span></h1>
+              <Link to="/services" className="service-video-back">Back to services</Link>
+            </VideoBackdrop>
+          ) : (
           <section ref={addToRefs} className="bg-white">
             <div className="bg-cover bg-center bg-services">
               <div className="flex flex-col items-center justify-center mb-16 pt-24 pb-12">
@@ -81,11 +98,12 @@ export default function ServiceDetailPage() {
               </div>
             </div>
           </section>
+          )}
 
           {intro && (
             <section className="bg-white px-4 py-8 text-center" aria-label="Book your treatment">
               <p className="max-w-3xl mx-auto mb-6 text-gray-700 leading-relaxed">{intro}</p>
-              <BookingButton href={BOOKING_URL_2} label={`Book ${service.name}`} trackingSource={`service:${service.slug}:intro`} />
+              <BookingButton href={BOOKING_URL_2} label={"Book Your Experience"} variant="light" trackingSource={`service:${service.slug}:intro`} />
               <p className="mt-4">Need help choosing? <a className="underline" href={TELEPHONE} onClick={trackCall("intro")}>Call {PHONE_DISPLAY}</a></p>
             </section>
           )}
@@ -96,7 +114,8 @@ export default function ServiceDetailPage() {
               <div className="mb-10 overflow-hidden rounded-sm">
                 <img
                   src={service.icon}
-                  alt={`${service.name} skin care facial treatment at Carolina Skin Centre`}
+                  style={service.iconPosition ? { objectPosition: service.iconPosition } : undefined}
+                  alt={service.iconAlt || `${service.name} skin care facial treatment at Carolina Skin Centre`}
                   className="w-full h-auto object-cover max-h-[420px]"
                 />
               </div>
@@ -121,7 +140,7 @@ export default function ServiceDetailPage() {
                 </aside>
               )}
               <div className="mt-10 text-center">
-                <BookingButton href={BOOKING_URL_2} label="Book my appointment" trackingSource={`service:${service.slug}:article`} />
+                <BookingButton href={BOOKING_URL_2} label={"Book Your Experience"} variant="light" trackingSource={`service:${service.slug}:article`} />
               </div>
             </div>
           </section>

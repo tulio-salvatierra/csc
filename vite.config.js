@@ -15,4 +15,9 @@ export default defineConfig({
       },
     },
   ],
+  // Build-time prerender (src/entry-server.jsx): bundle these so their ESM
+  // builds are used instead of Node's CommonJS resolution.
+  ssr: {
+    noExternal: ['gsap', '@gsap/react', 'lenis', 'react-icons'],
+  },
 })
