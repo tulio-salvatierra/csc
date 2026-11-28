@@ -100,7 +100,8 @@ export default function Services() {
                     loading="lazy"
                     decoding="async"
                     src={service.icon}
-                    alt={`${service.name} skincare facial treatment at Carolina Skin Centre`}
+                    style={service.iconPosition ? { objectPosition: service.iconPosition } : undefined}
+                    alt={service.iconAlt || `${service.name} skincare facial treatment at Carolina Skin Centre`}
                   />
                 </div>
               </Link>

@@ -1,6 +1,6 @@
 import DP from "./../../assets/images/ServicesPageCard/dp.jpg";
 import HF from "./../../assets/images/servicesComponent/hf.jpeg";
-import EF from "./../../assets/images/ServicesPageCard/ef.jpg";
+import CF from "./../../assets/images/ServicesPageCard/customized-facial.webp";
 import NN from "./../../assets/images/ServicesPageCard/nano.jpg";
 // TODO: replace with a lash tinting photo once Carolina provides one (open handoff item).
 import LT from "./../../assets/images/ServicesPageCard/ef.jpg";
@@ -30,7 +30,10 @@ const servicesCardInfo = [
     tagline: "Tailored to your skin's unique needs",
     description:
       "My customized facials are designed to cleanse, nourish, and rejuvenate your skin, resulting in a healthy, radiant glow. Each treatment is tailored to your unique skin type and concerns, whether you need deep hydration, gentle exfoliation, or targeted solutions for acne, aging, or sensitivity. Using high quality products and expert techniques, my facials deliver both relaxation and noticeable results and help you look and feel your best.",
-    icon: EF,
+    icon: CF,
+    // Vertical photo: keep the face in frame when cropped to landscape cards.
+    iconPosition: "50% 32%",
+    iconAlt: "Carolina giving a relaxing facial massage during a customized facial in Midland, TX",
     category: "Facials",
   },
   {
