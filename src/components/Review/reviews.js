@@ -1,12 +1,7 @@
 // Reviews supplied by the site owner on 2026-10-30.
 // Rating-only entries are excluded from the quote carousel.
+// Review "1" is from the site's developer, so it goes last, not first.
 export const reviews = [
-  {
-    "id": "1",
-    "author": "Tulio Salvatierra",
-    "rating": 5,
-    "text": "While we were on travel to Midland for work, my wife got a treatment and the experience was awesome. Carolina provided professional care and guidance. She is an expert in her craft and my wife could not be happier with the results. Not even in Chicago she found this quality of service. Thank you very much, highly recommended!"
-  },
   {
     "id": "2",
     "author": "Morgan Hebert",
@@ -234,6 +229,12 @@ export const reviews = [
     "author": "Roxanne Davis",
     "rating": 5,
     "text": "The experience from start to finish was top notch. Excellent, thorough facial ! Carolina left my skin super clean and glowing. And let me tell you she is the BEST in the game. She made me feel super comfortable and her customer service is the best. I can't wait for my next facial."
+  },
+  {
+    "id": "1",
+    "author": "Tulio Salvatierra",
+    "rating": 5,
+    "text": "While we were on travel to Midland for work, my wife got a treatment and the experience was awesome. Carolina provided professional care and guidance. She is an expert in her craft and my wife could not be happier with the results. Not even in Chicago she found this quality of service. Thank you very much, highly recommended!"
   }
 ];
 
