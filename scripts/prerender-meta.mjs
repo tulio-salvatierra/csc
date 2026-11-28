@@ -7,8 +7,12 @@
  * serves a matching static file before applying the catch-all rewrite, so
  * /services/hydrafacial-midland-tx now gets dist/services/hydrafacial-midland-tx/index.html.
  *
- * The React app still boots normally on these pages; only the initial head
- * tags differ. Values come from src/data/seoMeta.js, the same source the
+ * Each page also gets its full body HTML, rendered at build time from
+ * src/entry-server.jsx (built to dist-ssr/ by `npm run build`). Before this,
+ * every URL's <body> was an empty <div id="root"> until JavaScript ran, so
+ * Google saw 9 identical blank pages and left most of them "Discovered,
+ * currently not indexed". The React app still boots normally and replaces
+ * this markup. Head values come from src/data/seoMeta.js, the same source the
  * client-side SEO component uses.
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -19,6 +23,21 @@ import { SITE_URL, SERVICE_SEO, PAGE_SEO } from "../src/data/seoMeta.js";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
 const template = readFileSync(join(distDir, "index.html"), "utf8");
+const { render } = await import(join(root, "dist-ssr", "entry-server.js"));
+
+const EMPTY_ROOT = '<div id="root"></div>';
+if (!template.includes(EMPTY_ROOT)) {
+  throw new Error('prerender-meta: could not find <div id="root"></div> in index.html');
+}
+
+/** Put the route's server-rendered markup inside <div id="root">. */
+function withBody(html, route) {
+  const body = render(route);
+  if (body.length < 200) {
+    throw new Error(`prerender-meta: ${route} rendered only ${body.length} characters`);
+  }
+  return html.replace(EMPTY_ROOT, `<div id="root">${body}</div>`);
+}
 
 const escapeAttr = (value) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -44,6 +63,8 @@ function renderRoute(route, { title, description }) {
   html = setTag(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${d}" />`, "twitter:description", route);
   html = setTag(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`, "canonical", route);
 
+  html = withBody(html, route);
+
   const outDir = join(distDir, route.replace(/^\//, ""));
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "index.html"), html);
@@ -59,6 +80,11 @@ const routes = {
 
 for (const [route, meta] of Object.entries(routes)) renderRoute(route, meta);
 
+// Homepage: dist/index.html already has the homepage head tags; add its body.
+// Written after the loop because the loop uses the empty template.
+writeFileSync(join(distDir, "index.html"), withBody(template, "/"));
+console.log("prerender-meta: / body rendered");
+
 /**
  * 404 page. With no catch-all rewrite in vercel.json, Vercel answers any URL
  * that has no file with dist/404.html and a real 404 status. Before this,
@@ -70,6 +96,7 @@ for (const [route, meta] of Object.entries(routes)) renderRoute(route, meta);
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>Page not found | Carolina Skin Centre</title>`, "<title>", "404");
   html = setTag(html, /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/, `<meta name="robots" content="noindex" />`, "meta robots", "404");
   html = setTag(html, /<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/, `<meta name="googlebot" content="noindex" />`, "meta googlebot", "404");
+  html = withBody(html, "/__not-found__");
   html = setTag(html, /\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, "", "canonical", "404");
   writeFileSync(join(distDir, "404.html"), html);
   console.log("prerender-meta: 404.html written");
