@@ -239,4 +239,4 @@ export const reviews = [
 ];
 
 // Profile total supplied by the owner; not a live Google API count.
-export const reviewCountLabel = "45+";
+export const reviewCountLabel = "45";

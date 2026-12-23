@@ -64,8 +64,8 @@ export function LocalBusinessSchema() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "31.9974",
-      longitude: "-102.0779",
+      latitude: "32.0279",
+      longitude: "-102.0890",
     },
     openingHoursSpecification: [
       {
@@ -156,13 +156,8 @@ export function LocalBusinessSchema() {
       url: `${SITE_URL}/about`,
     },
     foundingDate: "2006",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: "30",
-    },
+    // No aggregateRating on purpose: Google's review snippet guidelines rule out
+    // ratings copied from other sites and a business's ratings of itself.
     sameAs: SAME_AS,
   };
 
