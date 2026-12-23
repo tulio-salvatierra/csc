@@ -18,4 +18,4 @@
 4. **Founding year**: the schema says `foundingDate: 2006`, which would be 20 years, but the copy says "18+ years". Which is right?
 5. **Spanish**: llms.txt says "Se habla español", but the visible site never says so. If she does serve clients in Spanish, add it to the site and schema (`knowsLanguage`).
 6. **Profile URLs**: Google Business Profile share link, Facebook, Yelp and others, for `sameAs` (see `offsite-mentions.md`).
-7. **Rating**: the schema still has 4.9 / 30 hardcoded. Don't change it until we have her real Google figures.
+7. **Rating**: Google showed 4.9 with 46 reviews (45 five-star) on 2026-12-22. The schema carries no rating on purpose, because Google's guidelines rule out copied or self-controlled ratings. The homepage line is `reviewCountLabel` in `src/components/Review/reviews.js`.

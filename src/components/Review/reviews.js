@@ -238,5 +238,5 @@ export const reviews = [
   }
 ];
 
-// Profile total supplied by the owner; not a live Google API count.
-export const reviewCountLabel = "45+";
+// Five-star count on the Google profile, read 2026-12-22 (46 reviews in total). Not a live count.
+export const reviewCountLabel = "45";
