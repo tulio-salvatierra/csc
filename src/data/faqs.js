@@ -1,3 +1,5 @@
+import { BOOKING_PROVIDER } from "../constants/booking.js";
+
 /**
  * General FAQs shown on the homepage and About page, and used for their
  * FAQPage structured data (so the schema always matches the visible text).
@@ -17,7 +19,7 @@ export const generalFaqs = [
   {
     question: "How much is a HydraFacial in Midland, TX?",
     answer:
-      "Current HydraFacial pricing at Carolina Skin Centre is shown when you book online through SalonBiz, or you can call (432) 638-0046 and ask before booking.",
+      `Current HydraFacial pricing at Carolina Skin Centre is shown when you book online through ${BOOKING_PROVIDER}, or you can call (432) 638-0046 and ask before booking.`,
   },
   {
     question: "What is the difference between a HydraFacial and a customized facial?",
@@ -57,6 +59,6 @@ export const generalFaqs = [
   {
     question: "How do I book an appointment at Carolina Skin Centre?",
     answer:
-      "Book online through SalonBiz from the website, or call Carolina at (432) 638-0046. Cancellations and rescheduling need at least 48 hours' notice.",
+      `Book online through ${BOOKING_PROVIDER} from the website, or call Carolina at (432) 638-0046. Cancellations and rescheduling need at least 48 hours' notice.`,
   },
 ];
