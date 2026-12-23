@@ -123,6 +123,7 @@ export default function Services() {
                   href={BOOKING_URL_2}
                   label={"Book Your Experience"}
                   variant="light"
+                  trackingSource={`services:${service.slug}`}
                 />
               </div>
             </div>

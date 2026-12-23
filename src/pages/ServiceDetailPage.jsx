@@ -12,6 +12,7 @@ import { SERVICE_SEO } from "../data/seoMeta";
 import { pushBookingClick } from "../utils/gtm";
 import BookingButton from "../components/BookingButton";
 import { BOOKING_URL_2, TELEPHONE, PHONE_DISPLAY, ADDRESS, ADDRESS_URL } from "../constants";
+import { BOOKING_PROVIDER } from "../constants/booking.js";
 import { useRef } from "react";
 import { useFadeInAnimation } from "../hooks/useFadeInAnimation";
 import "../App.css";
@@ -136,7 +137,7 @@ export default function ServiceDetailPage() {
                 <aside className="mt-8 p-6 bg-gray-100 rounded-sm">
                   <Link className="underline" to={`/services/${relatedSlug}`}>{relatedLabel}</Link>
                   <address className="not-italic mt-4"><a className="underline" href={ADDRESS_URL}>{ADDRESS}</a></address>
-                  <p className="mt-4">Book online through SalonBiz. Review my <Link className="underline" to="/policies">studio policies</Link> before booking.</p>
+                  <p className="mt-4">Book online through {BOOKING_PROVIDER}. Review my <Link className="underline" to="/policies">studio policies</Link> before booking.</p>
                 </aside>
               )}
               <div className="mt-10 text-center">
