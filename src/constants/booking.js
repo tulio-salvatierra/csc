@@ -8,7 +8,16 @@
  *
  * Steps for a switch: docs/clients/carolina-skin-centre/booking-switch.md
  */
-export const BOOKING_PROVIDER = "SalonBiz";
+export const BOOKING_PROVIDER = "Mangomint";
 
-export const BOOKING_LINK =
-  "https://book.salonbiz.com/widget/#/welcome?comToken=c1185t201404101626pu568R8C68u8RJ4Pz98Mr";
+export const BOOKING_LINK = "https://booking.mangomint.com/941038";
+
+/**
+ * Mangomint's own booking script (src/utils/mangomint.js loads it). It opens
+ * links to BOOKING_LINK in a pop-up on desktop. If it can't load, the buttons
+ * still work as plain links. Remove these two and the loader when changing to
+ * other booking software.
+ */
+export const MANGOMINT_COMPANY_ID = 941038;
+
+export const MANGOMINT_SCRIPT_SRC = "https://booking.mangomint.com/app.js";
