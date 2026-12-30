@@ -1,3 +1,5 @@
+import { BOOKING_PROVIDER } from "../constants/booking.js";
+
 /**
  * Per-service detail content: article, optional sections and booking guidance, and FAQ for /services/:slug pages.
  * Keyed by service slug (see servicesPageCard.js).
@@ -60,7 +62,7 @@ At Carolina Skin Centre, dermaplaning is performed with care and precision. Each
         },
         {
             "question": "How long should I allow for my appointment?",
-            "answer": "Please confirm the appointment length and current price in SalonBiz or contact me before booking."
+            "answer": `Please confirm the appointment length and current price in ${BOOKING_PROVIDER} or contact me before booking.`
         },
         {
             "question": "Is there downtime after a HydraFacial?",
@@ -72,7 +74,7 @@ At Carolina Skin Centre, dermaplaning is performed with care and precision. Each
         },
         {
             "question": "Where can I book a HydraFacial in Midland?",
-            "answer": "Book Carolina Skin Centre through SalonBiz or call (432) 638-0046. The studio is at 705 W Wadley Ave Suite 23, Midland, TX 79705."
+            "answer": `Book Carolina Skin Centre through ${BOOKING_PROVIDER} or call (432) 638-0046. The studio is at 705 W Wadley Ave Suite 23, Midland, TX 79705.`
         }
     ]
 },
@@ -137,7 +139,7 @@ At Carolina Skin Centre, dermaplaning is performed with care and precision. Each
         },
         {
             "question": "How do I book a customized facial in Midland?",
-            "answer": "Use SalonBiz to book Carolina Skin Centre or call (432) 638-0046 for help choosing a treatment."
+            "answer": `Use ${BOOKING_PROVIDER} to book Carolina Skin Centre or call (432) 638-0046 for help choosing a treatment.`
         }
     ]
 },

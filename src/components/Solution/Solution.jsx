@@ -138,6 +138,7 @@ export default function Solutions() {
                 href={BOOKING_URL_2}
                 label={"Book Your Experience"}
                 variant="light"
+                trackingSource="home:solution"
               />
             </div>
           </div>

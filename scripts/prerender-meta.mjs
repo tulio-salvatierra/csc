@@ -20,6 +20,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_URL, SERVICE_SEO, PAGE_SEO } from "../src/data/seoMeta.js";
 import { ARTICLES } from "../src/data/articles.js";
+import { BOOKING_PROVIDER, BOOKING_LINK } from "../src/constants/booking.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
@@ -88,6 +89,20 @@ for (const [route, meta] of Object.entries(routes)) renderRoute(route, meta);
 // Written after the loop because the loop uses the empty template.
 writeFileSync(join(distDir, "index.html"), withBody(template, "/"));
 console.log("prerender-meta: / body rendered");
+
+/**
+ * Text files for AI assistants: fill in the booking provider and link from
+ * src/constants/booking.js, so they can never disagree with the buttons.
+ */
+for (const file of ["llms.txt", ".well-known/llms.txt", "llms-full.txt"]) {
+  const path = join(distDir, file);
+  const text = readFileSync(path, "utf8")
+    .replaceAll("{{BOOKING_PROVIDER}}", BOOKING_PROVIDER)
+    .replaceAll("{{BOOKING_LINK}}", BOOKING_LINK);
+  if (text.includes("{{")) throw new Error(`prerender-meta: unfilled placeholder in ${file}`);
+  writeFileSync(path, text);
+  console.log(`prerender-meta: ${file} booking details filled in`);
+}
 
 /**
  * 404 page. With no catch-all rewrite in vercel.json, Vercel answers any URL

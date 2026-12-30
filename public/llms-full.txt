@@ -139,7 +139,7 @@ Carolina Skin Centre uses only professional grade skincare products:
 The Signature Skin facial at Carolina Skin Centre in Midland, TX is 60 minutes and costs $120. Add-on treatments lengthen the visit and are priced separately.
 
 ### How much is a HydraFacial in Midland, TX?
-Current HydraFacial pricing at Carolina Skin Centre is shown when you book online through SalonBiz, or you can call (432) 638-0046 and ask before booking.
+Current HydraFacial pricing at Carolina Skin Centre is shown when you book online through {{BOOKING_PROVIDER}}, or you can call (432) 638-0046 and ask before booking.
 
 ### What is the difference between a HydraFacial and a customized facial?
 A HydraFacial uses a specialized device with gentle suction and serums to cleanse, exfoliate, extract and hydrate. A customized facial combines cleansing, exfoliation, massage, masks and serums that Carolina selects for your skin after a consultation. If you are unsure which to book, call (432) 638-0046.
@@ -163,7 +163,7 @@ No. Carolina Skin Centre offers lash tinting only, which darkens and defines you
 Carolina Skin Centre is at 705 W Wadley Ave Suite 23, Midland, TX 79705. Clients come from Midland, Odessa, Andrews, Big Spring, Stanton and across the Permian Basin.
 
 ### How do I book an appointment at Carolina Skin Centre?
-Book online through SalonBiz from the website, or call Carolina at (432) 638-0046. Cancellations and rescheduling need at least 48 hours' notice.
+Book online through {{BOOKING_PROVIDER}} from the website, or call Carolina at (432) 638-0046. Cancellations and rescheduling need at least 48 hours' notice.
 
 ***
 
@@ -171,7 +171,7 @@ Book online through SalonBiz from the website, or call Carolina at (432) 638-004
 
 **Phone Booking:** 432 638 0046
 
-**Online Booking:** SalonBiz, linked from the "Book Your Experience" buttons on https://www.carolinaskincentre.com (direct link in https://www.carolinaskincentre.com/llms.txt)
+**Online Booking:** {{BOOKING_PROVIDER}}, linked from the "Book Your Experience" buttons on https://www.carolinaskincentre.com (direct link in https://www.carolinaskincentre.com/llms.txt)
 
 **Walk ins:** Subject to availability, appointments recommended
 

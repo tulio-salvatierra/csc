@@ -1,3 +1,5 @@
+import { BOOKING_LINK } from "./booking.js";
+
 export const HOME_URL = "/";
 
 export const SERVICES_URL = "/services#";
@@ -22,8 +24,8 @@ export const PHONE_DISPLAY = "(432) 638-0046";
 
 export const BOOKING_URL = "tel:+14326380046";
 
-export const BOOKING_URL_2 =
-  "https://book.salonbiz.com/widget/#/welcome?comToken=c1185t201404101626pu568R8C68u8RJ4Pz98Mr";
+/** Online booking link. Change it in ./booking.js. */
+export const BOOKING_URL_2 = BOOKING_LINK;
 
 export const ADDRESS = "705 W Wadley Ave Suite 23, Midland, TX 79705";
 

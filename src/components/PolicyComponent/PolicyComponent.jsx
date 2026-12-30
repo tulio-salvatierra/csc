@@ -140,7 +140,7 @@ export default function PolicyComponent() {
           ))}
 
           <div className="text-center pt-6">
-            <BookingButton href={BOOKING_URL_2} label={"Book Your Experience"} variant="light" />
+            <BookingButton href={BOOKING_URL_2} label={"Book Your Experience"} variant="light" trackingSource="policies" />
           </div>
         </div>
       </section>
